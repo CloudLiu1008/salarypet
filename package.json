@@ -1,0 +1,47 @@
+{
+  "name": "salarypet",
+  "version": "1.0.0",
+  "description": "薪资计数器 - 按秒计薪的桌面小工具",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:windows": "start.bat",
+    "start:compat": "set SALARYPET_DISABLE_GPU=1&& electron .",
+    "test": "node --test",
+    "check": "node --check main.js && node --check src/salary-core.js && node --check src/popup.js && node --check src/toast.js && node --check src/settings.js && node --check src/reward.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis",
+    "icon": "node generate-icon.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "build": {
+    "appId": "com.salarypet.desktop",
+    "productName": "SalaryPet",
+    "files": [
+      "main.js",
+      "preload-*.js",
+      "src/**/*",
+      "assets/**/*",
+      "tokens.css",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

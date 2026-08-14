@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SalaryPet 设置</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="settings-shell">
+    <header class="title-row">
+      <span class="mini-mark" aria-hidden="true">SP</span>
+      <div><h1>工作参数</h1><p>时间算清楚，摸鱼更安心。</p></div>
+      <span class="edition">SETUP</span>
+    </header>
+
+    <section class="setting-block salary-block">
+      <label for="monthlySalary">月薪</label>
+      <div class="salary-input"><input type="number" id="monthlySalary" min="1" max="100000000" step="100" inputmode="decimal"><span>元 / 月</span></div>
+      <p class="field-message" id="monthlySalaryError" aria-live="polite"></p>
+    </section>
+
+    <section class="setting-block">
+      <div class="block-label">考勤类型</div>
+      <div class="segment" role="radiogroup" aria-label="考勤类型">
+        <label><input type="radio" name="attendanceType" value="双休"><span>双休</span></label>
+        <label><input type="radio" name="attendanceType" value="单休"><span>单休</span></label>
+        <label><input type="radio" name="attendanceType" value="大小休"><span>大小休</span></label>
+      </div>
+      <div class="week-row" id="bigSmallRestGroup" hidden>
+        <span>本周</span>
+        <div class="segment mini" role="radiogroup" aria-label="本周类型">
+          <label><input type="radio" name="weekType" value="double"><span>双休</span></label>
+          <label><input type="radio" name="weekType" value="single"><span>单休</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-block compact-grid">
+      <div class="block-label full">上下班</div>
+      <label class="time-field"><span>上班</span><input type="time" id="workStartTime"></label>
+      <label class="time-field"><span>下班</span><input type="time" id="workEndTime"></label>
+      <div class="block-label full lunch-label">午休时间 <em>午休不计薪</em></div>
+      <label class="time-field"><span>开始</span><input type="time" id="lunchStartTime"></label>
+      <label class="time-field"><span>结束</span><input type="time" id="lunchEndTime"></label>
+      <p class="field-message full" id="workEndTimeError" aria-live="polite"></p>
+    </section>
+
+    <section class="reminder-row">
+      <div><strong>午休气泡</strong><span>从图标旁弹出</span></div>
+      <div class="segment mini" role="radiogroup" aria-label="午休提前提醒">
+        <label><input type="radio" name="lunchReminderMinutes" value="3"><span>提前 3 分</span></label>
+        <label><input type="radio" name="lunchReminderMinutes" value="5"><span>提前 5 分</span></label>
+      </div>
+    </section>
+
+    <section class="preview-strip" aria-label="薪资预览">
+      <div><span>有效工时</span><strong id="previewWorkHours">--</strong></div>
+      <div><span>本月工作日</span><strong id="previewWorkDays">--</strong></div>
+      <div><span>每秒</span><strong id="previewSalaryPerSec">--</strong></div>
+      <div><span>每天</span><strong id="previewDailySalary">--</strong></div>
+    </section>
+
+    <button class="save-button" id="saveBtn" type="button">保存设置</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="salary-core.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

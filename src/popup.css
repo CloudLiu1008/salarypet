@@ -1,0 +1,205 @@
+@import url("../tokens.css");
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · component: desktop salary instrument · contrast: pass */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; overflow: clip; }
+
+body {
+  padding: var(--space-2xs);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.mode-icon { padding: 0; }
+
+.salary-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow: hidden;
+  padding: var(--space-sm);
+  border: var(--rule-thin) solid var(--color-rule-strong);
+  border-radius: 18px;
+  background: var(--color-paper);
+  box-shadow: 0 22px 54px var(--color-shadow), inset 0 1px 0 var(--color-rule-strong);
+  animation: panel-in var(--dur-long) var(--ease-out);
+  -webkit-app-region: drag;
+}
+
+.panel-header, .context-row, .clock-row, .header-actions, .identity, .month-summary {
+  display: flex;
+  align-items: center;
+}
+
+.panel-header { min-height: 40px; justify-content: space-between; cursor: grab; }
+.panel-header:active { cursor: grabbing; }
+.identity { gap: var(--space-xs); min-width: 0; }
+.identity-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font: 900 11px/1 var(--font-display);
+  letter-spacing: -.04em;
+}
+.identity div { display: grid; gap: var(--space-3xs); }
+.identity strong { font-size: var(--text-sm); letter-spacing: .02em; }
+.identity div span { color: var(--color-neutral); font-size: 10px; }
+.header-actions { gap: var(--space-xs); }
+.header-actions, .close-button, .build-tag { -webkit-app-region: no-drag; }
+.build-tag {
+  padding: var(--space-2xs) 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  color: var(--color-energy);
+  font: 700 9px/1 var(--font-display);
+}
+.close-button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  outline-offset: -4px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: 400 20px/1 var(--font-body);
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.close-button:focus-visible, .pet-button:focus-visible { outline-color: var(--color-focus); }
+.close-button:active, .pet-button:active { transform: translateY(1px); }
+.close-button:disabled, .pet-button:disabled { cursor: not-allowed; opacity: .55; }
+
+.context-row { min-height: 26px; justify-content: space-between; gap: var(--space-xs); }
+.context-row time { color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; }
+.status-badge {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-working);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.status-light, .pet-status { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+.status-badge.overtime, .pet-status.overtime { color: var(--color-overtime); }
+.status-badge.lunch, .pet-status.lunch { color: var(--color-energy); }
+.status-badge.before, .pet-status.before { color: var(--color-before); }
+.status-badge.rest, .pet-status.rest { color: var(--color-rest); }
+.status-badge.working .status-light, .status-badge.lunch .status-light { animation: pulse 1.8s var(--ease-in-out) infinite; }
+
+.earnings {
+  min-height: 124px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-xs);
+  border-radius: 14px;
+  background: var(--color-paper-2);
+}
+.clock-row { gap: var(--space-xs); }
+.clock-label, .eyebrow, .money-caption { color: var(--color-neutral); font-size: 10px; letter-spacing: .12em; }
+.clock { color: var(--color-energy); font: 700 15px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.eyebrow { display: none; }
+.money { max-width: 100%; color: var(--color-accent); font-family: var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.money-major { font-size: 34px; font-weight: 900; letter-spacing: -.06em; }
+.money-minor { font-size: 17px; font-weight: 700; opacity: .68; letter-spacing: -.04em; }
+
+.telemetry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+.metric {
+  min-width: 0;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: 11px;
+  background: var(--color-paper-2);
+}
+.metric-primary { background: var(--color-paper-3); }
+.metric-label { color: var(--color-neutral); font-size: 10px; white-space: nowrap; }
+.metric strong { overflow: hidden; color: var(--color-ink); font: 700 11px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.04em; text-overflow: ellipsis; white-space: nowrap; }
+.metric-primary strong { color: var(--color-energy); }
+.overtime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.metric.alert strong { color: var(--color-overtime); }
+.rest-card { display: grid; place-items: center; gap: var(--space-xs); padding: var(--space-lg); border-radius: 15px; background: var(--color-paper-2); }
+.rest-card strong { color: var(--color-accent); font-size: var(--text-lg); }
+.rest-card span { color: var(--color-neutral); font-size: var(--text-sm); }
+
+.month-summary {
+  min-height: 50px;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 11px;
+  background: var(--color-paper-2);
+}
+.month-summary div { display: grid; gap: var(--space-2xs); }
+.month-summary strong { color: var(--color-accent); font: 800 15px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.month-note { color: var(--color-muted); font-size: var(--text-xs); }
+
+.pet-button {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  outline-offset: -5px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+.pet-coin {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-accent);
+  box-shadow: none;
+}
+.pet-coin::before, .pet-coin::after { content: ""; position: absolute; border-radius: 50%; }
+.pet-coin::before {
+  inset: 0;
+  background: conic-gradient(from 0deg, var(--color-accent), var(--color-paper-3), var(--color-working), var(--color-paper-3), var(--color-accent));
+  animation: chase-ring 3s linear infinite;
+}
+.pet-coin::after { inset: 3px; background: var(--color-paper); box-shadow: inset 0 0 16px var(--color-accent-soft); }
+.pet-coin b { z-index: 1; font: 900 15px/1 var(--font-display); letter-spacing: -.06em; }
+.pet-status { position: absolute; z-index: 2; right: 3px; bottom: 5px; width: 10px; height: 10px; color: var(--color-working); border: 2px solid var(--color-paper); animation: pet-breathe 1.8s var(--ease-in-out) infinite; }
+
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 50% { opacity: .4; transform: scale(.75); } }
+@keyframes chase-ring { to { transform: rotate(1turn); } }
+@keyframes pet-breathe { 50% { opacity: .45; transform: scale(.78); } }
+
+@media (hover: hover) {
+  .close-button:hover { background: var(--color-paper-3); color: var(--color-overtime); }
+  .pet-button:hover .pet-coin { background: var(--color-paper-2); }
+  .pet-button:hover .pet-coin::before { animation-play-state: paused; }
+}
+.pet-button:focus-visible .pet-coin::before { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 50ms !important; animation-iteration-count: 1 !important; transition-duration: 50ms !important; }
+}

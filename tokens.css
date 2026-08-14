@@ -1,0 +1,56 @@
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 */
+:root {
+  color-scheme: dark;
+
+  --color-paper: oklch(15% 0.010 75);
+  --color-paper-2: oklch(19% 0.012 75);
+  --color-paper-3: oklch(23% 0.012 75);
+  --color-rule: oklch(28% 0.010 75);
+  --color-rule-strong: oklch(38% 0.012 75);
+  --color-neutral: oklch(62% 0.008 75);
+  --color-muted: oklch(72% 0.006 75);
+  --color-ink: oklch(93% 0.006 75);
+  --color-accent: oklch(78% 0.13 75);
+  --color-accent-hover: oklch(83% 0.13 75);
+  --color-accent-ink: oklch(18% 0.020 75);
+  --color-focus: oklch(80% 0.16 220);
+  --color-working: oklch(72% 0.15 145);
+  --color-overtime: oklch(68% 0.18 25);
+  --color-before: oklch(70% 0.12 240);
+  --color-rest: oklch(65% 0.008 75);
+  --color-error: oklch(68% 0.18 25);
+  --color-success: oklch(72% 0.15 145);
+  --color-energy: oklch(76% 0.14 195);
+  --color-energy-soft: oklch(76% 0.14 195 / 0.16);
+  --color-accent-soft: oklch(78% 0.13 75 / 0.14);
+  --color-shadow: oklch(5% 0.015 75 / 0.72);
+
+  --font-display: "Cascadia Code", "SF Mono", "Consolas", "Courier New", monospace;
+  --font-body: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --rule-thin: 1px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}

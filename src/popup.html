@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>SalaryPet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="salary-panel" id="popupCard" data-state="working">
+    <header class="panel-header" id="dragHandle" aria-label="拖动窗口">
+      <div class="identity">
+        <span class="identity-mark" aria-hidden="true">SP</span>
+        <div>
+          <strong>SalaryPet</strong>
+          <span>实时薪资仪表</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="build-tag" aria-label="界面版本">R3</span>
+        <button class="close-button" id="closeBtn" type="button" aria-label="关闭窗口">×</button>
+      </div>
+    </header>
+
+    <section class="context-row" aria-label="日期和工作状态">
+      <time id="dateText">--</time>
+      <span class="status-badge" id="statusPill">
+        <i class="status-light" id="statusDot" aria-hidden="true"></i>
+        <span id="statusText">--</span>
+      </span>
+    </section>
+
+    <section class="earnings" id="moneyHero" aria-label="今日收入">
+      <div class="clock-row">
+        <span class="clock-label">现在</span>
+        <time class="clock" id="liveClockTime">--:--:--</time>
+      </div>
+      <p class="eyebrow">TODAY'S EARNINGS</p>
+      <div class="money" aria-live="off">
+        <span class="money-major" id="moneyInt">¥0</span><span class="money-minor" id="moneyDec">.000000</span>
+      </div>
+      <p class="money-caption">今日已赚</p>
+    </section>
+
+    <section class="telemetry" id="statsSection" aria-label="工作数据">
+      <article class="metric metric-primary">
+        <span class="metric-label" id="countdownLabel">距离下班</span>
+        <strong id="countdownTime">00:00:00</strong>
+      </article>
+      <article class="metric">
+        <span class="metric-label">已工作</span>
+        <strong id="workedTime">00:00:00</strong>
+      </article>
+      <article class="metric">
+        <span class="metric-label">每秒收入</span>
+        <strong id="salaryPerSecond">¥0.000000</strong>
+      </article>
+    </section>
+
+    <section class="overtime-grid" id="overtimeSection" hidden aria-label="加班数据">
+      <article class="metric alert"><span class="metric-label">加班时长</span><strong id="overtimeTime">00:00:00</strong></article>
+      <article class="metric alert"><span class="metric-label">无偿收入</span><strong id="overtimeLoss">¥0.000000</strong></article>
+    </section>
+
+    <section class="rest-card" id="restSection" hidden>
+      <strong>今天休息</strong>
+      <span>生活不只由工时构成。</span>
+    </section>
+
+    <footer class="month-summary" id="progressSection">
+      <div>
+        <span class="metric-label">本月进度</span>
+        <strong id="progressFraction">0 / 0 天</strong>
+      </div>
+      <span class="month-note">已完成工作日</span>
+    </footer>
+  </main>
+
+  <button class="pet-button" id="iconMode" type="button" hidden aria-label="展开 SalaryPet">
+    <span class="pet-coin" aria-hidden="true">
+      <b>SP</b>
+      <i class="pet-status" id="iconDot"></i>
+    </span>
+  </button>
+
+  <script src="salary-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>薪资计数器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Full mode popup card -->
+  <main class="popup-card" id="popupCard" data-state="working">
+    <header class="drag-handle" aria-label="拖动窗口">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">¥</span>
+        <span class="brand-name">SALARY PET</span>
+      </div>
+      <div class="window-actions">
+        <span class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">--</span>
+        </span>
+        <button class="close-btn" id="closeBtn" type="button" title="关闭" aria-label="关闭薪资计数器">&times;</button>
+      </div>
+    </header>
+
+    <div class="temporal-bar">
+      <span class="date-text" id="dateText">--</span>
+      <span class="live-clock" id="liveClock" aria-label="当前时间">
+        <span class="live-clock-label">LIVE</span>
+        <span class="live-clock-time" id="liveClockTime">--:--:--</span>
+      </span>
+    </div>
+
+    <!-- HERO: Earned money (the star of the show) -->
+    <div class="money-hero" id="moneyHero">
+      <div class="money-label">今日收入脉冲</div>
+      <div class="money-amount" aria-live="off">
+        <span class="money-int" id="moneyInt">&#165;0</span><span class="money-dec" id="moneyDec">.000000</span>
+      </div>
+      <div class="money-signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- Stats grid (countdown lives here, not as hero) -->
+    <section class="stats" id="statsSection" aria-label="工作数据">
+      <div class="stat">
+        <span class="stat-label" id="countdownLabel">距离下班</span>
+        <span class="stat-value" id="countdownTime">00:00:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">已工作</span>
+        <span class="stat-value" id="workedTime">00:00:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">秒薪</span>
+        <span class="stat-value" id="salaryPerSecond">&#165;0.000000</span>
+      </div>
+    </section>
+
+    <!-- Overtime (conditional) -->
+    <div class="overtime" id="overtimeSection" hidden>
+      <div class="stat">
+        <span class="stat-label">无偿打工</span>
+        <span class="stat-value overtime-value" id="overtimeTime">00:00:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">白干</span>
+        <span class="stat-value overtime-value" id="overtimeLoss">&#165;0.000000</span>
+      </div>
+    </div>
+
+    <!-- Rest day (conditional) -->
+    <div class="rest-day" id="restSection" hidden>
+      <div class="rest-text">休息日</div>
+      <div class="rest-sub">好好休息，明天再战</div>
+    </div>
+
+    <!-- Monthly work-day summary: text only, no progress rail -->
+    <section class="progress-section" id="progressSection">
+      <div class="progress-row">
+        <span class="stat-label">本月工作</span>
+        <span class="stat-value" id="progressFraction">0/0 天</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Icon mode (small floating circle) -->
+  <div class="icon-mode" id="iconMode" hidden role="button" tabindex="0" aria-label="展开薪资计数器">
+    <div class="icon-orbit" aria-hidden="true">
+      <div class="icon-circle" id="iconCircle">
+        <span class="icon-glyph">¥</span>
+        <span class="icon-dot" id="iconDot"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="salary-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
