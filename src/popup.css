@@ -1,5 +1,8 @@
 @import url("../tokens.css");
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · component: desktop salary instrument · contrast: pass */
+/* Hallmark · component: earnings hierarchy · genre: atmospheric utility · theme: locked SalaryPet
+ * states: working · lunch · before · overtime · rest
+ * contrast: pass · pre-emit critique: P5 H5 E5 S5 R5 V4
+ */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -106,7 +109,7 @@ body.mode-icon { padding: 0; }
   display: grid;
   place-items: center;
   align-content: center;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
   border-radius: 14px;
   background: var(--color-paper-2);
 }
@@ -117,8 +120,22 @@ body.mode-icon { padding: 0; }
 .money { max-width: 100%; color: var(--color-accent); font-family: var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .money-major { font-size: 34px; font-weight: 900; letter-spacing: -.06em; }
 .money-minor { font-size: 17px; font-weight: 700; opacity: .68; letter-spacing: -.04em; }
+.earnings-countdown {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+  color: var(--color-neutral);
+  font-size: 10px;
+}
+.earnings-countdown strong {
+  color: var(--color-energy);
+  font: 800 15px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+}
 
-.telemetry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+.telemetry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
 .metric {
   min-width: 0;
   min-height: 62px;

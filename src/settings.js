@@ -100,7 +100,10 @@ async function init() {
   lunchStartTime.value = value?.lunchStartTime || '12:00';
   lunchEndTime.value = value?.lunchEndTime || '13:00';
   document.querySelector(`input[name="attendanceType"][value="${value?.attendanceType || '双休'}"]`)?.click();
-  document.querySelector(`input[name="weekType"][value="${value?.bigSmallRest?.referenceIsDoubleRest === false ? 'single' : 'double'}"]`)?.click();
+  const currentWeekIsDouble = value?.attendanceType === '大小休'
+    ? SalaryCore.isDoubleRestWeek(new Date(), value)
+    : true;
+  document.querySelector(`input[name="weekType"][value="${currentWeekIsDouble ? 'double' : 'single'}"]`)?.click();
   document.querySelector(`input[name="lunchReminderMinutes"][value="${value?.lunchReminderMinutes || 5}"]`)?.click();
   toggleBigSmall();
 }

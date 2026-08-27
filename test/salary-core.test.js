@@ -33,6 +33,18 @@ test('大小休的周六隔周交替', () => {
   assert.equal(core.isWorkingDay(new Date(2026, 7, 15), value), false);
   assert.equal(core.isWorkingDay(new Date(2026, 7, 22), value), true);
   assert.equal(core.isWorkingDay(new Date(2026, 7, 29), value), false);
+
+  const singleReferenceWeek = settings({
+    attendanceType: '大小休',
+    bigSmallRest: {
+      referenceDate: '2026-08-10',
+      referenceIsDoubleRest: false,
+    },
+  });
+  assert.equal(core.isDoubleRestWeek(new Date(2026, 7, 15), singleReferenceWeek), false);
+  assert.equal(core.isDoubleRestWeek(new Date(2026, 7, 22), singleReferenceWeek), true);
+  assert.equal(core.isWorkingDay(new Date(2026, 7, 15), singleReferenceWeek), true);
+  assert.equal(core.isWorkingDay(new Date(2026, 7, 22), singleReferenceWeek), false);
 });
 
 test('状态边界在开始和结束时刻切换', () => {

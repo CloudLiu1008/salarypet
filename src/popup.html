@@ -37,17 +37,17 @@
         <time class="clock" id="liveClockTime">--:--:--</time>
       </div>
       <p class="eyebrow">TODAY'S EARNINGS</p>
+      <p class="money-caption">今日已赚</p>
       <div class="money" aria-live="off">
         <span class="money-major" id="moneyInt">¥0</span><span class="money-minor" id="moneyDec">.000000</span>
       </div>
-      <p class="money-caption">今日已赚</p>
+      <div class="earnings-countdown" aria-label="工作时间倒计时">
+        <span id="countdownLabel">距离下班</span>
+        <strong id="countdownTime">00:00:00</strong>
+      </div>
     </section>
 
     <section class="telemetry" id="statsSection" aria-label="工作数据">
-      <article class="metric metric-primary">
-        <span class="metric-label" id="countdownLabel">距离下班</span>
-        <strong id="countdownTime">00:00:00</strong>
-      </article>
       <article class="metric">
         <span class="metric-label">已工作</span>
         <strong id="workedTime">00:00:00</strong>

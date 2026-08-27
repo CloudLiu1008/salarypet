@@ -547,6 +547,7 @@ function createSettingsWindow() {
   settingsWindow = new BrowserWindow({
     width: 400,
     height: 566,
+    useContentSize: true,
     frame: true,
     transparent: false,
     resizable: false,
